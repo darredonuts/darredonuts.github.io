@@ -11,7 +11,18 @@
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" />
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261022" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261125" />
+  <style>
+    /* Page-scoped: Fall/Spring phase headings on this page only */
+    .pd-text h3.pd-phase {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-heading);
+      margin-top: var(--s-2);
+    }
+  </style>
 </head>
 
 <body data-page="projects">
@@ -38,12 +49,36 @@
       <p>A mass spectrometer weighs molecules by trapping them in fast switching electric fields. Those fields need a clean, high voltage signal, up to 1.5 kV peak to peak on each output, swinging as fast as a million times a second. My part is the stage that builds that voltage.</p>
 
       <p class="pd-subhead">What I did</p>
-      <p><em>Spring 2026: the custom transformer</em></p>
+
+      <h3 class="pd-phase">Fall 2026: the resonator board</h3>
+      <p>Our team at the Williams Group is designing and constructing custom RF generators capable of producing waveforms of 1 to 1.5 kV peak to peak (kVpp) per output from 100 Hz to 10 MHz, able to drive capacitive loads up to 1 nF. The system has three components: a computer interface that synthesizes arbitrary waveforms and communicates with the host machine over SPI (requiring custom software drivers), a power amplifier built and tested from an existing design and modified for our application, and a center-tapped step-up transformer to produce two waveforms 180 degrees out of phase. The system as a whole is a team effort; my part is the transformer in the spring and the resonator board in the fall.</p>
+      <p>In summer 2026, after reviewing our spring transformer results (covered below), the group revised the specs. The fall design targets 10 kHz to 1 MHz instead of 100 Hz to 10 MHz. The voltage requirement did not change: 750 V amplitude per output on a 1 kV DC offset is the same 1.5 kVpp per output as the spring target, the top of the original 1 to 1.5 kVpp range.</p>
+      <figure>
+        <img class="proj-img" src="../images/resonator-3d.png" alt="3D render of the high voltage resonator PCB: rows of relays and inductor terminals along the top and bottom edges, a capacitor bank of relays and red capacitors in the center, a high voltage warning label, and a narrow strip of low voltage control components and connectors down the right side" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
+        <figcaption>3D render of the 4-layer, 360 x 250 mm resonator board in KiCad.</figcaption>
+      </figure>
+      <p>The revised specs also cover a broader set of loads. The generator now drives quadrupoles at up to 750 V amplitude on each of two antiphase outputs, riding on a 1 kV DC offset into about 300 pF, and/or ion funnels at 250 V peak to peak into 500 pF to 1 nF, anywhere from 10 kHz to 1 MHz. These loads are capacitors, so at high frequency they demand far more current than an amplifier can supply directly. The design gets around that with resonance.</p>
+      <!-- IMAGE PENDING: rf-system-block-diagram.png
+      <figure>
+        <img class="proj-img" src="../images/projects/rf-system-block-diagram.png" alt="Block diagram of the two-board RF generator: waveform generator and power amplifier board feeding the resonator board" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
+        <figcaption>System architecture</figcaption>
+      </figure>
+      -->
+      <p>The system is two boards. On the first, an STM32 takes commands over isolated USB and programs a DDS to generate a sine wave, which passes through a reconstruction filter and a preamp, with amplitude set by the microcontroller's DAC, into two PA107 power op amps driven in bridge. I own the second board, the high voltage resonator. It takes that drive through a step down transformer, sized to keep the amplifiers within their current limit, into a series LC tank with 7 relay-switched inductor sections per side (5.4 &micro;H to 3.3 mH) and an 18-position relay-switched capacitor bank. Switching these in and out tunes the tank to the requested frequency, so the rods' own capacitance resonates and builds up the high voltage. The board is sized for 750 V amplitude per output on a 1 kV DC offset.</p>
+      <p>The resonator is a 4-layer, 360 x 250 mm high voltage PCB, routed in KiCad. The high voltage legs and capacitor bank are physically separated from a low voltage logic and driver strip, and the 1.75 kV isolation is laid out with custom IPC-2221B clearance and creepage DRC rules and high voltage keepouts. The 32 relays are controlled over SPI through four daisy-chained shift register drivers, and a latched hardware safety interlock sits outside the SPI path. True-RMS and phase sensing feeds back to the waveform generator board so it can track resonance as the tank is retuned.</p>
+      <p>Layout and routing are done, and the board has been sent out to be manufactured. It has not yet been tested.</p>
+      <!-- IMAGE PENDING: rf-kicad-resonator.png
+      <figure>
+        <img class="proj-img" src="../images/projects/rf-kicad-resonator.png" alt="KiCad layout of the high voltage resonator board" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
+        <figcaption>Resonator board layout in KiCad</figcaption>
+      </figure>
+      -->
+
+      <h3 class="pd-phase">Spring 2026: the custom transformer</h3>
       <figure>
         <img class="proj-img" src="../images/projects/rf-transformer.jpg" alt="Custom-wound toroidal step-up transformer prototype" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
         <figcaption>Custom-wound Material 43 toroid prototype</figcaption>
       </figure>
-      <p>Our team at the Williams Group is designing and constructing custom RF generators capable of producing waveforms of 1 to 1.5 kV peak to peak (kVpp) per output from 100 Hz to 10 MHz, able to drive capacitive loads up to 1 nF. The system has three components: a computer interface that synthesizes arbitrary waveforms and communicates with the host machine over SPI (requiring custom software drivers), a power amplifier built and tested from an existing design and modified for our application, and a center-tapped step-up transformer to produce two waveforms 180 degrees out of phase. The system as a whole is a team effort; my part is the transformer in the spring and the resonator board in the fall.</p>
       <p>My work in the spring was the transformer. I started by benchmarking 5+ commercial step-up transformers against our original target specs (1:8 to 1:10 step-up ratio, 1.0 to 1.5 kVpp per output, 100 Hz to 10 MHz frequency range, center-tapped for 180 degree outputs, capacitive load), and found that none could satisfy turns ratio, voltage, and bandwidth together, so I moved to a custom-wound design. I selected toroidal cores over U-core geometries for lower leakage inductance, and chose Material 43 NiZn ferrite over MnZn for its insulating properties and suitability at RF frequencies. I calculated the minimum primary turn count needed to avoid core saturation at our lowest operating frequency, then wound and tested prototype transformers at a smaller turns ratio to validate the approach with a function generator swept across a wide frequency range.</p>
       <!-- IMAGE PENDING: rf-bench-setup.jpg
       <figure>
@@ -63,36 +98,11 @@
         <figcaption>Both cores wound 20:80 (4x ideal), driven by a 50 ohm function generator</figcaption>
       </figure>
 
-      <p><em>Fall 2026: the resonator board</em></p>
-      <p>In summer 2026, after reviewing our spring results, the group revised the specs. The fall design targets 10 kHz to 1 MHz instead of 100 Hz to 10 MHz. The voltage requirement did not change: 750 V amplitude per output on a 1 kV DC offset is the same 1.5 kVpp per output as the spring target, the top of the original 1 to 1.5 kVpp range.</p>
-      <p>The revised specs also cover a broader set of loads. The generator now drives quadrupoles at up to 750 V amplitude on each of two antiphase outputs, riding on a 1 kV DC offset into about 300 pF, and/or ion funnels at 250 V peak to peak into 500 pF to 1 nF, anywhere from 10 kHz to 1 MHz. These loads are capacitors, so at high frequency they demand far more current than an amplifier can supply directly. The design gets around that with resonance.</p>
-      <!-- IMAGE PENDING: rf-system-block-diagram.png
-      <figure>
-        <img class="proj-img" src="../images/projects/rf-system-block-diagram.png" alt="Block diagram of the two-board RF generator: waveform generator and power amplifier board feeding the resonator board" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
-        <figcaption>System architecture</figcaption>
-      </figure>
-      -->
-      <p>The system is two boards. On the first, an STM32H7 takes commands over isolated USB and programs a DDS to generate a sine wave, which passes through a reconstruction filter and a variable gain amplifier into two PA107 power op amps driven in bridge. I own the second board, the high voltage resonator. It takes that drive through a step down transformer, sized to keep the amplifiers within their current limit, into a series LC tank with 7 relay-switched inductor sections per side (5.4 &micro;H to 3.3 mH) and an 18-position reed-relay capacitor bank. Switching these in and out tunes the tank to the requested frequency, so the rods' own capacitance resonates and builds up the high voltage. The board is sized for 750 V amplitude per output on a 1 kV DC offset.</p>
-      <p>The design integrates 1.75 kV isolation with IPC-2221B creepage and clearance spacing, SPI control of 32 relays through daisy-chained shift registers, a latched hardware safety interlock, and true-RMS and phase sensing that feeds back to the waveform generator board so it can track resonance as the tank is retuned.</p>
-      <!-- IMAGE PENDING: rf-ltspice-tank.png
-      <figure>
-        <img class="proj-img" src="../images/projects/rf-ltspice-tank.png" alt="LTspice schematic and frequency response of the resonant tank" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
-        <figcaption>LTspice model of the resonant tank</figcaption>
-      </figure>
-      -->
-      <p>The architecture is settled at the block level, and I'm now designing the resonator PCB in KiCad, researching high voltage layout (creepage, clearance, isolation, and discharge safety), and running LTspice simulations of the tank.</p>
-      <!-- IMAGE PENDING: rf-kicad-resonator.png
-      <figure>
-        <img class="proj-img" src="../images/projects/rf-kicad-resonator.png" alt="KiCad layout of the high voltage resonator board" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
-        <figcaption>Resonator board in KiCad (in progress)</figcaption>
-      </figure>
-      -->
-
       <p class="pd-subhead">Results</p>
       <ul>
         <li>Benchmarked 5+ commercial step-up transformers; none met the original turns ratio, voltage, and 100 Hz to 10 MHz bandwidth together</li>
         <li>Custom toroid held 3.9x step-up gain at 1 MHz versus 0.68x for the U-core (the U-core led at 360 kHz, 4.94x versus 2.94x)</li>
-        <li>Resonator architecture settled; PCB design in progress, not yet built</li>
+        <li>Resonator board layout and routing done (4-layer, 360 x 250 mm) and sent out for manufacturing; not yet tested</li>
       </ul>
     </div>
 

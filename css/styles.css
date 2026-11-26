@@ -599,7 +599,7 @@ body[data-page="projects"] main.page {
   margin: 0;
 }
 .pd-text p.pd-note {
-  font-size: 14px;
+  font-size: 18px;
   font-style: italic;
   color: var(--text-muted);
 }

@@ -11,7 +11,23 @@
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" />
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261022" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261125" />
+  <style>
+    /* Page-scoped: caption under the top image, matching .pd-text figcaption */
+    .proj-hero-figure figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    .proj-hero-figure figcaption {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
 </head>
 
 <body data-page="projects">
@@ -21,21 +37,34 @@
   <main class="page">
 
     <div class="pd-head">
-      <div class="pd-eyebrow">Two-Way Pager <span class="sub">· Fall 2026 · In Progress</span></div>
-      <p class="pd-lead">Battery-powered pagers that text over the 915 MHz ISM band, on a 2-layer board targeting 1 km range at under $40 per board.</p>
+      <div class="pd-eyebrow">Two-Way Pager <span class="sub">· Fall 2026 · Assembling</span></div>
+      <p class="pd-lead">A pair of battery-powered pagers that text each other over the 915 MHz ISM band with no WiFi or cell network, on a 2-layer board targeting 1 km range at under $50 per board.</p>
       <p class="pd-role">Hands-On PCB Engineering (EE 198) · 4-person team · Fall 2026</p>
+    </div>
+
+    <div class="proj-hero-figure">
+      <figure>
+        <img class="proj-img" src="../images/pager-3d.png" alt="3D render of the green two-layer pager PCB with six tactile buttons down the left edge, a round buzzer, the ESP32-S3 module at top center, the radio and its matching network at top right beside a chip antenna, and a USB-C connector at the bottom" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
+        <figcaption>3D render of the two-layer pager PCB, 96 x 56 mm.</figcaption>
+      </figure>
     </div>
 
     <div class="pd-text">
       <p class="pd-subhead">The goal</p>
-      <p>Our team is designing a 2-layer KiCad PCB for battery-powered pagers that text each other over the 915 MHz ISM band. Each board pairs an ESP32-S3 with a CC1101 transceiver and RF matching network, targeting 1 km range at under $40 per board.</p>
+      <p>A pair of battery-powered pagers that send short text messages to each other over the 915 MHz ISM band, with no WiFi or cell network. Received messages appear on a small LCD, which connects to the board as a separate breakout board rather than being mounted on the PCB itself. Each board pairs an ESP32-S3 with a CC1101 radio over SPI, targeting 1 km range at under $50 per board.</p>
 
-      <p class="pd-subhead">What I'm doing</p>
-      <p>I co-designed the power and radio schematics, including USB-C LiPo charging with ESD and reverse current protection, a switched 3.3 V LDO rail, and the CC1101's 915 MHz matching network, and reviewed the remaining sheets.</p>
+      <p class="pd-subhead">What I did</p>
+      <p>Our 4-person team designed a 2-layer, 96 x 56 mm board in KiCad and took it through DFM review to Gerber outputs. I co-designed the board layout and the power and radio schematics, and I reviewed the other sheets.</p>
+      <p>On the power side, the board charges a LiPo battery over USB-C, with ESD protection and a PTC fuse on the input. A PMOS plus Schottky load-sharing path provides reverse current protection, so the battery cannot feed back into USB, and a switched 3.3 V LDO rail powers the rest of the board. The radio side includes the CC1101's 915 MHz matching network.</p>
+      <figure>
+        <img class="proj-img" src="../images/pager-layout.png" alt="KiCad PCB layout of the pager showing front and back copper, with the buttons along the left edge, the antenna and radio matching network in the top right, and the USB-C connector at the bottom" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
+        <figcaption>KiCad layout of the pager PCB, with the radio matching network and antenna at top right and USB-C at the bottom. The display connects separately as a breakout board.</figcaption>
+      </figure>
 
       <p class="pd-subhead">Status</p>
       <ul>
-        <li>In progress: schematics and PCB design underway, not yet built</li>
+        <li>Boards fabricated and arrived; the team is now assembling them</li>
+        <li>1 km range and under $50 per board are design targets, not yet measured</li>
       </ul>
     </div>
 
