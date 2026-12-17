@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Darren Lee - CS 61C RISC-V CPU</title>
+  <meta name="description" content="CS 61C RISC-V CPU, Computer Architecture (CS 61C)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" />
+
+  <link rel="stylesheet" href="../css/styles.css?v=20261125" />
+  <style>
+    /* Page-scoped: caption under the top image, matching .pd-text figcaption */
+    .proj-hero-figure figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    .proj-hero-figure figcaption {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body data-page="projects">
+
+  <div id="site-nav-mount"></div>
+
+  <main class="page">
+
+    <div class="pd-head">
+      <div class="pd-eyebrow">CS 61C RISC-V CPU <span class="sub">· Oct 2026 to Nov 2026</span></div>
+      <p class="pd-lead">A 32-bit RISC-V CPU in Logisim Evolution, extended from a single-cycle datapath into a 2-stage pipelined processor that passed all of the staff's provided tests.</p>
+      <p class="pd-role">Computer Architecture (CS 61C) · Oct 2026 to Nov 2026</p>
+    </div>
+
+    <div class="proj-hero-figure">
+      <figure>
+        <img class="proj-img" src="../images/cpu-datapath.png" alt="Top level datapath of a 2-stage pipelined RISC-V CPU in Logisim Evolution" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
+        <figcaption>Top level datapath of the 2-stage pipelined CPU in Logisim Evolution.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pd-text">
+      <p>Designed a 32-bit RISC-V CPU in Logisim Evolution, starting from a single-cycle datapath and extending it into a 2-stage pipelined processor. The CPU runs the RV32I I-type, R-type, branch, load and store, jump, auipc and lui instructions, plus mul, mulh and mulhu.</p>
+
+      <p>Implemented the immediate generator, branch comparator, and partial load and store circuits, and designed the control logic as a ROM lookup driven by a priority encoder, then wired the datapath so each instruction type produces correct register and memory state.</p>
+
+      <p>Split the design into a fetch stage and an execute stage with pipeline registers between them, and handled control hazards by flushing the fetched instruction whenever a branch is taken or a jump executes.</p>
+
+      <p>Passed all of the staff's provided unit and integration tests on both the single-cycle and pipelined designs, plus custom assembly tests I wrote for the I-type, R-type, branch, memory and jump instructions.</p>
+    </div>
+
+    <a class="pd-back" href="../projects.html">&larr; back to projects</a>
+  </main>
+
+  <footer class="site-foot">
+    <span>© 2026 Darren Lee</span>
+    <span>Engineered with Electricity · <a href="#" target="_blank" rel="noopener">source</a></span>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

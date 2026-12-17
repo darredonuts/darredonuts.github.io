@@ -66,7 +66,7 @@
       -->
       <p>The system is two boards. On the first, an STM32 takes commands over isolated USB and programs a DDS to generate a sine wave, which passes through a reconstruction filter and a preamp, with amplitude set by the microcontroller's DAC, into two PA107 power op amps driven in bridge. I own the second board, the high voltage resonator. It takes that drive through a step down transformer, sized to keep the amplifiers within their current limit, into a series LC tank with 7 relay-switched inductor sections per side (5.4 &micro;H to 3.3 mH) and an 18-position relay-switched capacitor bank. Switching these in and out tunes the tank to the requested frequency, so the rods' own capacitance resonates and builds up the high voltage. The board is sized for 750 V amplitude per output on a 1 kV DC offset.</p>
       <p>The resonator is a 4-layer, 360 x 250 mm high voltage PCB, routed in KiCad. The high voltage legs and capacitor bank are physically separated from a low voltage logic and driver strip, and the 1.75 kV isolation is laid out with custom IPC-2221B clearance and creepage DRC rules and high voltage keepouts. The 32 relays are controlled over SPI through four daisy-chained shift register drivers, and a latched hardware safety interlock sits outside the SPI path. True-RMS and phase sensing feeds back to the waveform generator board so it can track resonance as the tank is retuned.</p>
-      <p>Layout and routing are done, and the board has been sent out to be manufactured. It has not yet been tested.</p>
+      <p>Layout and routing are done, and all parts and boards have been ordered. Current work is board bring up, transformer winding, and assembling everything. It has not yet been tested.</p>
       <!-- IMAGE PENDING: rf-kicad-resonator.png
       <figure>
         <img class="proj-img" src="../images/projects/rf-kicad-resonator.png" alt="KiCad layout of the high voltage resonator board" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
@@ -102,7 +102,7 @@
       <ul>
         <li>Benchmarked 5+ commercial step-up transformers; none met the original turns ratio, voltage, and 100 Hz to 10 MHz bandwidth together</li>
         <li>Custom toroid held 3.9x step-up gain at 1 MHz versus 0.68x for the U-core (the U-core led at 360 kHz, 4.94x versus 2.94x)</li>
-        <li>Resonator board layout and routing done (4-layer, 360 x 250 mm) and sent out for manufacturing; not yet tested</li>
+        <li>Resonator board layout and routing done (4-layer, 360 x 250 mm); all parts and boards ordered, with board bring up, transformer winding, and assembly in progress; not yet tested</li>
       </ul>
     </div>
 

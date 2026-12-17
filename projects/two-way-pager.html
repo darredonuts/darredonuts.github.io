@@ -37,9 +37,9 @@
   <main class="page">
 
     <div class="pd-head">
-      <div class="pd-eyebrow">Two-Way Pager <span class="sub">· Fall 2026 · Assembling</span></div>
+      <div class="pd-eyebrow">Two-Way Pager <span class="sub">· Oct 2026 to Dec 2026 · Brought up</span></div>
       <p class="pd-lead">A pair of battery-powered pagers that text each other over the 915 MHz ISM band with no WiFi or cell network, on a 2-layer board targeting 1 km range at under $50 per board.</p>
-      <p class="pd-role">Hands-On PCB Engineering (EE 198) · 4-person team · Fall 2026</p>
+      <p class="pd-role">Hands-On PCB Engineering (EE 198) · 4-person team · Oct 2026 to Dec 2026</p>
     </div>
 
     <div class="proj-hero-figure">
@@ -51,20 +51,26 @@
 
     <div class="pd-text">
       <p class="pd-subhead">The goal</p>
-      <p>A pair of battery-powered pagers that send short text messages to each other over the 915 MHz ISM band, with no WiFi or cell network. Received messages appear on a small LCD, which connects to the board as a separate breakout board rather than being mounted on the PCB itself. Each board pairs an ESP32-S3 with a CC1101 radio over SPI, targeting 1 km range at under $50 per board.</p>
+      <p>A pair of battery-powered pagers that send short text messages to each other over the 915 MHz ISM band, with no WiFi or cell network. Received messages appear on a small OLED, which connects to the board as a separate breakout board rather than being mounted on the PCB itself. Each board pairs an ESP32-S3 with a CC1101 radio over SPI, targeting 1 km range at under $50 per board.</p>
 
       <p class="pd-subhead">What I did</p>
       <p>Our 4-person team designed a 2-layer, 96 x 56 mm board in KiCad and took it through DFM review to Gerber outputs. I co-designed the board layout and the power and radio schematics, and I reviewed the other sheets.</p>
-      <p>On the power side, the board charges a LiPo battery over USB-C, with ESD protection and a PTC fuse on the input. A PMOS plus Schottky load-sharing path provides reverse current protection, so the battery cannot feed back into USB, and a switched 3.3 V LDO rail powers the rest of the board. The radio side includes the CC1101's 915 MHz matching network.</p>
+      <p>On the power side, the board charges a LiPo battery over USB-C, with ESD protection and a PTC fuse on the input. A PMOS plus Schottky load-sharing path provides reverse current protection, so the battery cannot feed back into USB, and a switched 3.3 V LDO rail powers the rest of the board.</p>
+      <p>On the radio side, the ESP32-S3 controls the CC1101 over SPI. The matching network follows TI's 868/915 MHz reference design: it converts the chip's differential output into a single 50 ohm signal and filters harmonics. The signal then goes to a Johanson 0915AT43A0026E chip antenna, a small surface-mount part tuned for 915 MHz, in the top-right corner of the board. To protect the radio, the layout keeps copper clear under and around the antenna on both layers, ties the ground pours on both layers together with stitching vias along the edges, keeps the path from the CC1101 through the matching network to the antenna short, and places the radio section away from the USB-C and power section at the bottom.</p>
       <figure>
         <img class="proj-img" src="../images/pager-layout.png" alt="KiCad PCB layout of the pager showing front and back copper, with the buttons along the left edge, the antenna and radio matching network in the top right, and the USB-C connector at the bottom" style="max-width: 100%; margin: 0 auto;" onerror="this.remove()" loading="lazy" />
         <figcaption>KiCad layout of the pager PCB, with the radio matching network and antenna at top right and USB-C at the bottom. The display connects separately as a breakout board.</figcaption>
       </figure>
 
+      <p class="pd-subhead">Firmware</p>
+      <p>I designed the firmware from scratch. It runs on the ESP32-S3 and turns the board into a standalone two-way text pager. Messages go over the 915 MHz CC1101 radio, and before sending, the pager checks that the channel is clear. Each message is addressed to another pager or broadcast to a group. The receiver sends back an acknowledgement, and if none arrives the sender retries automatically, so messages get through reliably.</p>
+      <p>You use the pager through an OLED screen and a set of buttons, with a menu, an inbox of received messages, and quick replies you can send. A buzzer and an LED alert you to new messages. The firmware also watches the battery: it reads the battery voltage and charging status, turns the screen off after a minute of inactivity, and puts the ESP32-S3 to sleep between activity to save battery. A button press wakes it back up. Over USB, a command-line interface handles debugging and changing settings.</p>
+
       <p class="pd-subhead">Status</p>
       <ul>
-        <li>Boards fabricated and arrived; the team is now assembling them</li>
-        <li>1 km range and under $50 per board are design targets, not yet measured</li>
+        <li>Brought up: the boards work and connect</li>
+        <li>Design targets, not yet measured: 1 km range and under $50 per board</li>
+        <li>Next, in progress: exact range testing and three-way location, which locates a node using three devices (trilateration)</li>
       </ul>
     </div>
 
